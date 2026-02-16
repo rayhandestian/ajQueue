@@ -421,6 +421,12 @@ include-server-switch-in-cooldown: false
 # If ajQueue is pinging your backend servers too often, raise this number
 minimum-ping-time: 1.0
 
+# Should we bypass the server availability check?
+# If enabled, players will be able to attempt to join servers even if ajQueue thinks they are offline.
+# This is useful if the pinger is inaccurate or if you want to allow players to try joining anyway.
+#  Default: false
+bypass-server-availability-check: false
+
 # In ajQueuePlus, if your permission plugin isn't yet supported, you can use this workaround to
 #  be able to use levels 1-10 for priority, or 15, 30, 60, and 120 for stayqueued
 # If you want more levels than that, contact aj to add support for your permission plugin if possible.

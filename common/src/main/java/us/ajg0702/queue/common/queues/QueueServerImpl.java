@@ -149,11 +149,15 @@ public class QueueServerImpl implements QueueServer {
         AdaptedServer server = getIdealServer(p);
 
         if(server.getOfflineTime() > main.getConfig().getInt("offline-time")) {
-            return msgs.getString("status.offline.offline");
+            if(!main.getConfig().getBoolean("bypass-server-availability-check")) {
+                return msgs.getString("status.offline.offline");
+            }
         }
 
         if(!server.isOnline()) {
-            return msgs.getString("status.offline.restarting");
+            if(!main.getConfig().getBoolean("bypass-server-availability-check")) {
+                return msgs.getString("status.offline.restarting");
+            }
         }
 
         if(isPaused()) {
@@ -185,11 +189,15 @@ public class QueueServerImpl implements QueueServer {
     public String getStatus(AdaptedPlayer p) {
         AdaptedServer server = getIdealServer(p);
         if(server.getOfflineTime() > main.getConfig().getInt("offline-time")) {
-            return "offline";
+            if(!main.getConfig().getBoolean("bypass-server-availability-check")) {
+                return "offline";
+            }
         }
 
         if(!server.isOnline()) {
-            return "restarting";
+            if(!main.getConfig().getBoolean("bypass-server-availability-check")) {
+                return "restarting";
+            }
         }
 
         if(isPaused()) {
@@ -381,6 +389,7 @@ public class QueueServerImpl implements QueueServer {
 
     @Override
     public boolean isOnline() {
+        if (main.getConfig().getBoolean("bypass-server-availability-check")) return true;
         return QueueServer.super.isOnline();
     }
 
